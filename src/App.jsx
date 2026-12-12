@@ -1,5 +1,6 @@
 import { useState } from "react"
 import ProductsView from "./components/ProductsView.jsx"
+import ReviewsWidget from "./components/ReviewsWidget.jsx"
 
 const CATEGORIES = ["all", "beauty", "fragrances", "furniture", "groceries"]
 const SIMULATIONS = [
@@ -53,6 +54,8 @@ export default function App() {
         </div>
 
         <ProductsView category={category} simulate={simulate} />
+
+        <ReviewsWidget />
       </main>
     </div>
   )
