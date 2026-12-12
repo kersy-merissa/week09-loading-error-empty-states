@@ -3,6 +3,8 @@ import ProductsView from "./components/ProductsView.jsx"
 import ReviewsWidget from "./components/ReviewsWidget.jsx"
 import { CartView, OrdersView } from "./components/OtherViews.jsx"
 import { ProductDetailsSkeleton } from "./components/Skeletons.jsx"
+import { OfflineBanner } from "./components/StatusBits.jsx"
+import { useOnlineStatus } from "./hooks/useOnlineStatus.js"
 
 const CATEGORIES = ["all", "beauty", "fragrances", "furniture", "groceries"]
 const SIMULATIONS = [
@@ -19,6 +21,7 @@ const TABS = [
 ]
 
 export default function App() {
+  const online = useOnlineStatus()
   const [tab, setTab] = useState("products")
   const [category, setCategory] = useState("all")
   const [searchInput, setSearchInput] = useState("")
@@ -35,6 +38,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      {!online && <OfflineBanner />}
+
       <header className="border-b bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <h1 className="text-xl font-bold">Mini-Shop · States Gallery</h1>

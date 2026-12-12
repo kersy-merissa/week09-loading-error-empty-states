@@ -25,3 +25,12 @@ export function InlineWarning({ children, onRetry }) {
     </div>
   )
 }
+
+// Offline handling: a banner, not a blocking error.
+export function OfflineBanner() {
+  return (
+    <div role="status" className="bg-slate-800 px-4 py-2 text-center text-sm text-white">
+      📡 You're offline. Some information may be out of date.
+    </div>
+  )
+}
