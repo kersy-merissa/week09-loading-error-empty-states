@@ -12,6 +12,14 @@ export default function ProductsView({ category, query, simulate, onClearFilters
   // Step 2: only show the refreshing spinner if the wait is longer than 300ms.
   const showSpinner = useDelayedFlag(isFetching && !!data, 300)
 
+  // Step 7: text for the aria-live region (announced politely by screen readers).
+  let statusMessage = ""
+  if (status === "loading") statusMessage = "Loading products…"
+  else if (status === "error" && !data) statusMessage = "Failed to load products."
+  else if (data && isFetching) statusMessage = "Updating products…"
+  else if (data && data.products.length === 0) statusMessage = "No results."
+  else if (data) statusMessage = `${data.products.length} products loaded`
+
   let body
   if (status === "loading") {
     body = <ProductGridSkeleton />
@@ -57,6 +65,7 @@ export default function ProductsView({ category, query, simulate, onClearFilters
     <section aria-label="Products">
       {/* Reserved height so the indicator never pushes the grid down */}
       <div className="mb-2 h-5">{showSpinner && <Spinner />}</div>
+      <p aria-live="polite" className="sr-only">{statusMessage}</p>
       {body}
     </section>
   )
