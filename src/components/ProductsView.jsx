@@ -1,10 +1,14 @@
+import { lazy, Suspense } from "react"
 import { useProducts } from "../hooks/useProducts.js"
 import { useDelayedFlag } from "../hooks/useDelayedFlag.js"
-import { ProductGridSkeleton } from "./Skeletons.jsx"
+import { ProductGridSkeleton, ChartSkeleton } from "./Skeletons.jsx"
 import ProductGrid from "./ProductGrid.jsx"
 import ErrorState from "./ErrorState.jsx"
 import EmptyState from "./EmptyState.jsx"
 import { Spinner, InlineWarning } from "./StatusBits.jsx"
+
+// Suspense: this component's code is downloaded only when first rendered.
+const PriceSummary = lazy(() => import("./PriceSummary.jsx"))
 
 export default function ProductsView({ category, query, simulate, onClearFilters }) {
   const { status, data, error, isFetching, refetch } = useProducts({ category, query, simulate })
@@ -56,6 +60,11 @@ export default function ProductsView({ category, query, simulate, onClearFilters
           aria-busy={isFetching}
         >
           <ProductGrid products={data.products} />
+        </div>
+        <div className="mt-6">
+          <Suspense fallback={<ChartSkeleton />}>
+            <PriceSummary products={data.products} />
+          </Suspense>
         </div>
       </>
     )
